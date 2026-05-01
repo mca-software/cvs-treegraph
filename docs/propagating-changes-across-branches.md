@@ -16,8 +16,7 @@ Once both pins are set, CVSTreeGraph can run a CVS merge using the differences b
 1. Inspect the graph and identify the two revisions that define the change you want to propagate.
 2. Pin one revision as Merge From.
 3. Pin the other revision as Merge To.
-4. Run the action Merge differences between pinned revisions.
-5. Apply the result to the current working copy or to the checked-out target branch.
+4. Run the action "Merge differences between pinned revisions" on all the branches you want to apply the same changes.
 
 ## Why This Is Useful
 

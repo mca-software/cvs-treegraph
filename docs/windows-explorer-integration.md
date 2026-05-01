@@ -1,24 +1,27 @@
 # Windows Explorer Integration
 
-Windows Explorer integration is optional. If you want CVSTreeGraph to participate in normal Windows file browsing workflows, the release package can include the required Explorer integration DLL.
+Windows Explorer integration is optional, but several Explorer-related workflows are supported.
 
-## What It Includes
+## What You Can Do
 
-- Optional shell extension support through CVSTreeGraphShellExtension.dll.
-- Optional Explorer context menu integration that can be enabled or disabled.
-- A Reveal in Explorer command inside the application.
-- Support for opening files by dropping them onto the main window.
+- From inside the application, "Reveal in Explorer" jumps back to the currently opened file in Windows Explorer.
+- You can drag a file from Explorer onto the application window to open it quickly.
+- If you want tighter shell integration, Explorer can also expose an Open in CVSTreeGraph command directly in the file context menu.
 
-## What The User Gets
+## Why It Matters
 
-- You can expose CVSTreeGraph directly from Explorer for supported file-based workflows.
-- From inside the application, Reveal in Explorer jumps back to the currently opened file in Windows Explorer.
-- Dragging a file from Explorer onto the application window provides a fast way to open a new target without browsing manually inside the app.
+This keeps the tool easy to fit into normal Windows file browsing.
 
-## Why It Is Optional
+Sometimes you are already inside CVSTreeGraph and want to jump back to the file in its folder. Sometimes you are already in Explorer and want to open a file in the graph without browsing for it again. Both directions are supported.
 
-Some teams want a completely self-contained executable with no Explorer hooks. Others want CVSTreeGraph to feel like a normal part of the Windows shell. Keeping the integration optional lets you choose the lighter or more integrated setup.
+That makes the application feel less isolated than older CVS tools that forced you to keep switching mental context between file manager, repository state, and graph window.
 
-## Deployment Note
+## Optional Context-Menu Hook
 
-Explorer integration depends on the shell extension DLL being present next to the main executable. If the DLL is not available, the application can report that the Explorer integration component is missing.
+The only part that depends on the optional Explorer shell extension is the Open in CVSTreeGraph entry in the Explorer context menu.
+
+That integration is installed simply by enabling the feature from the Settings menu.
+
+Reveal in Explorer and opening files by drag and drop are provided by the main application itself and remain available even when that shell hook is not installed.
+
+If the shell extension component is not present, only the Explorer context-menu command is unavailable.

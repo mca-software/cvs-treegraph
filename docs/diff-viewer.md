@@ -28,6 +28,8 @@ The internal viewer exposes several comparison controls so you can adapt the out
 - Whitespace handling options.
 - Optional DFM normalization preview to reduce noise in Delphi form comparisons.
 
+In preview mode, CVSTreeGraph applies the same DFM normalization approach implemented by the downloadable Delphi plugin [DFMTextStabilizer](https://github.com/csm101/DFMTextStabilizer). The normalization is used only for the comparison view, so you get the cleaner, more stable DFM text layout without rewriting the actual file on disk.
+
 ## Why This Helps
 
 Old CVS workflows often force you to bounce between logs, exports, and external tools just to understand one change. CVSTreeGraph keeps that loop short by letting you move from graph selection to readable diff immediately, while preserving context about which revisions and branches you are comparing.

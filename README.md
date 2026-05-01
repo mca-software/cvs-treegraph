@@ -30,11 +30,11 @@ The old revision graph tools in WinCVS and TortoiseCVS did their job for years, 
 - Very fast rendering, smooth scrolling, and responsive interaction on large histories.
 - Local caching of revisions and annotate results that have already been viewed.
 - Syntax highlighting in both the diff viewer and the annotate viewer.
-- Automatic graph refresh after commit, update, or merge operations (even those performed externally by using other programs)
+- Automatic graph refresh after commit, update, or merge operations, and after working-copy metadata changes that would otherwise force you to close and reopen the graph in older tools.
 - One tool for viewing history, committing changes, and handling merge workflows.
 - [Shortcuts for propagating the same change across multiple branches](docs/propagating-changes-across-branches.md).
 - [Drag-and-drop support for moving multiple branch tags](docs/moving-branch-tags.md).
-- Optional DFM normalization in the diff viewer to make visual comparison easier (bonus for Delphi programmers).
+- Optional DFM normalization in the diff viewer to make visual comparison easier, using the same approach as [DFMTextStabilizer](https://github.com/csm101/DFMTextStabilizer); that separate Delphi plugin actually changes the DFM text format produced by Delphi itself, while CVSTreeGraph applies it only as a diff preview.
 - [Optional integration with Windows Explorer](docs/windows-explorer-integration.md).
 
 ## Package Notes
