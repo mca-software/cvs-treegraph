@@ -1,6 +1,7 @@
 # Moving Branch Tags
 
 CVSTreeGraph supports moving branch tags directly from the revision graph, including multi-selection workflows.
+<img width="437" height="536" alt="image" src="https://github.com/user-attachments/assets/eac871a3-28f8-43c8-a2e1-fd64fd227e44" />
 
 ## What The Feature Does
 
@@ -13,7 +14,6 @@ CVSTreeGraph supports moving branch tags directly from the revision graph, inclu
 
 - A drag starts only after a short movement threshold, which helps avoid accidental moves.
 - When multiple branch tags are selected, the drag operation treats them as one batch.
-- The cursor changes to show whether the current drop target is valid or not.
 - For batch moves, CVSTreeGraph reports progress and then refreshes the loaded history.
 
 ## Why It Matters
