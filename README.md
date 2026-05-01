@@ -2,6 +2,9 @@
 
 Modern replacement for the obsolete revision graph tools in WinCVS and TortoiseCVS.
 
+<img width="1541" height="1276" alt="image" src="https://github.com/user-attachments/assets/b9b4853a-ac3e-4f7d-9672-da7e0c5f0381" />
+
+
 This repository publishes Windows binaries and release assets for CVSTreeGraph. It exists for one reason: to make working on legacy CVS repositories feel faster, cleaner, and far less painful.
 
 ## Download
