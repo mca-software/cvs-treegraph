@@ -2,6 +2,8 @@
 
 The diff viewer is the built-in comparison tool inside CVSTreeGraph. It is designed to make revision-to-revision comparisons fast to open and easy to navigate.
 
+<img width="1541" height="820" alt="image" src="https://github.com/user-attachments/assets/6dbd9d75-bf6b-4f71-960c-99fbb4650e94" />
+
 ## Compare Modes
 
 CVSTreeGraph supports three main ways to compare the currently selected revision:
