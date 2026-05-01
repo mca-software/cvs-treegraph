@@ -25,6 +25,7 @@ The old revision graph tools in WinCVS and TortoiseCVS did their job for years, 
 ## Highlights
 
 - Modern light and dark UI themes.
+- Modern docking user interface with configurable multiple layouts.
 - Integrated [revision graph](docs/revision-graph.md), [annotate viewer](docs/annotate-viewer.md), and [diff viewer](docs/diff-viewer.md).
 - Selection-synchronized graph, annotate, and diff navigation.
 - Very fast rendering, smooth scrolling, and responsive interaction on large histories.
