@@ -25,17 +25,17 @@ The old revision graph tools in WinCVS and TortoiseCVS did their job for years, 
 ## Highlights
 
 - Modern light and dark UI themes.
-- Integrated revision graph, annotate viewer, and diff viewer.
+- Integrated [revision graph](docs/revision-graph.md), [annotate viewer](docs/annotate-viewer.md), and [diff viewer](docs/diff-viewer.md).
 - Selection-synchronized graph, annotate, and diff navigation.
-- Fast rendering, smooth scrolling, and responsive interaction on large histories.
+- Very fast rendering, smooth scrolling, and responsive interaction on large histories.
 - Local caching of revisions and annotate results that have already been viewed.
 - Syntax highlighting in both the diff viewer and the annotate viewer.
-- Automatic graph refresh after external commit, update, or merge operations.
+- Automatic graph refresh after commit, update, or merge operations (even those performed externally by using other programs)
 - One tool for viewing history, committing changes, and handling merge workflows.
-- Shortcuts for propagating the same change across multiple branches.
-- Drag-and-drop support for moving multiple branch tags.
+- [Shortcuts for propagating the same change across multiple branches](docs/propagating-changes-across-branches.md).
+- [Drag-and-drop support for moving multiple branch tags](docs/moving-branch-tags.md).
 - Optional DFM normalization in the diff viewer to make visual comparison easier (bonus for Delphi programmers).
-- Optional integration with Windows Explorer.
+- [Optional integration with Windows Explorer](docs/windows-explorer-integration.md).
 
 ## Package Notes
 
@@ -43,6 +43,7 @@ The old revision graph tools in WinCVS and TortoiseCVS did their job for years, 
 - `CVSTreeGraphShellExtension.dll` is optional and is used for Explorer integration.
 - `Python/CVSTreeGraph.py` is an optional WinCVS macro to invoke this tool from within WinCVS
 - No BPL files are required for runtime distribution.
+- CVSTreeGraph assumes that `cvs.exe` is installed and available in the system `PATH`.
 
 ## Licensing And Support
 
