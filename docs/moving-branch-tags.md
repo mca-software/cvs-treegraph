@@ -1,37 +1,92 @@
 # Moving Branch Tags
 
-CVSTreeGraph supports moving branch tags directly from the revision graph, including multi-selection workflows.
 <img width="437" height="536" alt="image" src="https://github.com/user-attachments/assets/eac871a3-28f8-43c8-a2e1-fd64fd227e44" />
 
-## What The Feature Does
+CVS allows moving branch tags, but doing it from the command line or classic tools is error‑prone and disconnected from the actual history.
 
-- Lets you select one or more branch tags.
-- Lets you drag them onto another revision in the graph.
-- Validates whether the hovered revision can be used as a drop target.
-- Executes the underlying CVS branch-tag move operation and refreshes the graph afterward.
+CVSTreeGraph exposes the operation directly on the revision graph.
 
-## User Experience
+---
 
-- A drag starts only after a short movement threshold, which helps avoid accidental moves.
-- When multiple branch tags are selected, the drag operation treats them as one batch.
-- For batch moves, CVSTreeGraph reports progress and then refreshes the loaded history.
+## Select And Move
 
-## Why It Matters
+- select one or more branch tags
+- drag them onto a target revision
 
-Branch tag maintenance is one of the more awkward parts of legacy CVS tooling. Doing it visually on top of the graph is much safer and much faster than trying to remember tag names and target revisions from raw text.
+The drop target is validated before the operation is executed.
 
-This becomes especially useful when many live branches still point to the same release of a file, a bug fix has just been applied to one corrected revision, and you want all those branches to inherit that same fix.
+For multiple selections, the move is applied as a single batch.
 
-In strict canonical CVS workflow, you would normally extract and merge the same change into every affected branch separately. But if 20, 30, or 40 branches all started from the same base release and all need the exact same one-line or one-fix adjustment, that often produces 20, 30, or 40 different revision numbers that in practice contain identical file content.
+---
 
-That is where this feature becomes a deliberate hack, and for some teams it is a very practical one: instead of replaying the same merge into every branch and polluting the history with many equivalent releases, you move the branch tags so they all point at the revision that already contains the fix.
+## What This Does (And What It Doesn’t)
 
-The result is that every branch now resolves to the corrected file revision without forcing you to manufacture dozens of separate CVS revisions whose contents would be identical anyway.
+Moving a branch tag **repoints the branch head** to a different revision.
 
-For teams that keep 20 to 50 branches alive at the same time, this is not a theoretical edge case. It can be part of normal daily maintenance, precisely because the canonical CVS approach is not always the best way to keep history ordered, compact, and readable.
+- it does **not** create a new revision
+- it does **not** merge changes
+- it simply changes where the branch resolves
 
-If you are particularly strict about following the canonical CVS workflow, this feature can be disabled in the Advanced Options. So the shortcut is available for teams that need it, but it is not forced on teams that prefer to keep branch propagation fully merge-based.
+This is a deliberate deviation from strictly merge-based workflows.
+
+---
+
+## When It Is Useful
+
+Typical case:
+
+- many active branches point to the same base release
+- a small fix is applied once
+- the same fix is required on all those branches
+
+Instead of creating identical revisions on each branch, you can move their tags so they all point to the revision that already contains the fix.
+
+Result:
+
+- fewer redundant revisions
+- more compact history
+- less maintenance work
+
+---
+
+## Trade-Offs
+
+This approach is practical, but it changes history semantics:
+
+- branch heads move without explicit merge commits
+- history may not reflect how the change was propagated
+
+For teams that require strict traceability, a merge-based approach may be preferred.
+
+---
+
+## Safety And Feedback
+
+- drag starts only after a small movement threshold (to avoid accidental moves)
+- invalid targets are rejected
+- the "move branch" does not start immediately on "drop": it shows a confirmation dialog.
+- batch operations report progress and refresh the graph
+
+---
 
 ## Alternative Entry Point
 
-The same operation is also available from the CVS context menu as Move selected branch tag(s)... if you prefer a menu action over drag and drop.
+The same operation is available via context menu:
+
+`Move selected branch tag(s)...`
+
+---
+
+## Related Workflow
+
+If you prefer to propagate changes using merges instead of moving tags, see:
+
+[Propagating Changes Across Multiple Branches](propagating-changes-across-branches.md)
+
+---
+
+## Summary
+
+Moving branch tags provides a fast, visual way to realign multiple branches to an existing revision.
+
+Use it when reducing duplication matters more than preserving strictly merge-based history.
