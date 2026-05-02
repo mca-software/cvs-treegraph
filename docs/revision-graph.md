@@ -28,6 +28,21 @@ You can scroll through the entire graph smoothly.
 No lag. No flicker. No redraw glitches.
 
 ---
+## Visual preview of where your local changes will go
+
+If your working copy contains uncommitted changes, CVSTreeGraph shows them as a new node in the graph.
+
+This node is positioned exactly where the next revision would appear after a commit.
+
+To compare your local changes with the last committed revision:
+
+- keep the diff viewer in "compare with previous" mode
+- select this "virtual" revision node
+
+This lets you compare your working copy against the previous revision directly from the graph.
+
+<img width="1351" height="357" alt="image" src="https://github.com/user-attachments/assets/3e8a571a-9744-4526-8362-4a4cfabd5e90" />
+
 
 ## No More Reopen Cycles
 
