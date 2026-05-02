@@ -13,7 +13,7 @@ CVSTreeGraph fixes that.
 
 ## Download
 
-You can find here the latest build: [CVSTreeGraph Latest Build Download Page] (https://github.com/csm101/cvs-treegraph/releases/latest)
+You can find here the latest build: [CVSTreeGraph Latest Build Download Page] (https://github.com/mca-software/cvs-treegraph/releases/latest)
 
 Each release package contains:
 
