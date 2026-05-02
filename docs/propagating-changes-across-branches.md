@@ -1,20 +1,68 @@
 # Propagating Changes Across Multiple Branches
 
-One of the most useful CVS maintenance workflows is taking the same change and replaying it across several long-lived branches. CVSTreeGraph includes shortcuts for that workflow so you do not have to manually reconstruct merge pairs every time.
+Applying the same fix across multiple CVS branches is a repetitive task.
 
-## Core Idea
+The difficulty is not the merge itself, but reconstructing the correct merge interval every time.
+
+CVSTreeGraph makes that interval explicit and reusable.
+
+---
+
+## Define The Merge Interval Visually
+
+You can pin two revisions in the graph:
+
+- a **Merge From** revision
+- a **Merge To** revision
+
 <img width="658" height="368" alt="image" src="https://github.com/user-attachments/assets/bc5b889a-ce70-42ed-a657-369f294bb413" />
 
-You can pin two revisions in the graph as merge endpoints:
+These two points define the exact set of changes to propagate.
 
-- a Merge From revision
-- a Merge To revision
+---
 
-Once both pins are set, CVSTreeGraph can run a CVS merge using the differences between those two pinned revisions.
+## Reuse The Same Interval
+
+Once the interval is defined, it can be reused across multiple branches.
+
 <img width="883" height="388" alt="image" src="https://github.com/user-attachments/assets/98c34944-4576-406d-8e0f-59c86c748330" />
 
-## Why This Is Useful
+Typical scenarios:
 
-This "pin revisions" workflow saves time when the same fix must be applied to multiple maintenance branches. Instead of repeatedly figuring out the exact merge interval by hand, you can keep selecting source and destination revisions visually from the graph.
+- applying the same hotfix to several maintenance branches
+- keeping parallel releases aligned
+- repeating a known-safe change across different lines of development
 
-This feature is especially useful for teams maintaining parallel release branches where the same hotfix must be propagated more than once.
+The merge boundaries do not need to be recalculated each time.
+
+---
+
+## Stay In Context
+
+The selection of merge endpoints happens directly on the revision graph.
+
+This means:
+
+- no need to reconstruct revision numbers manually
+- no need to switch between tools
+- no loss of context while selecting source and destination
+
+---
+
+## What This Avoids
+
+Without this approach, the usual workflow involves:
+
+- identifying the correct pair of revisions for each branch
+- repeating the same reasoning multiple times
+- risking inconsistencies between branches
+
+Making the interval explicit once reduces that repetition.
+
+---
+
+## Summary
+
+The feature does not change how CVS merges work.
+
+It makes the merge interval visible, explicit, and reusable directly from the graph.
