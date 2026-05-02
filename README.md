@@ -2,14 +2,14 @@
 
 A revision graph tool that actually works on real-world CVS repositories.
 
-<img width="1541" height="1276" alt="image" src="https://github.com/user-attachments/assets/b9b4853a-ac3e-4f7d-9672-da7e0c5f0381" />
-
 If you are still maintaining a CVS codebase, you already know the problem:
 - graphs that become unreadable as soon as branches grow
 - tools that lag, flicker, or become slow enough to be unusable on large histories
 - constant context switching between log, annotate, diff, and external tools
 
 CVSTreeGraph fixes that.
+
+<img width="1541" height="1276" alt="image" src="https://github.com/user-attachments/assets/b9b4853a-ac3e-4f7d-9672-da7e0c5f0381" />
 
 ## Download
 
