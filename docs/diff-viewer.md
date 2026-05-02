@@ -1,37 +1,93 @@
 # Diff Viewer
 
-The diff viewer is the built-in comparison tool inside CVSTreeGraph. It is designed to make revision-to-revision comparisons fast to open and easy to navigate.
-
 <img width="1541" height="820" alt="image" src="https://github.com/user-attachments/assets/6dbd9d75-bf6b-4f71-960c-99fbb4650e94" />
 
-## Compare Modes
+Most CVS tools already support diff between revisions.
 
-CVSTreeGraph supports three main ways to compare the currently selected revision:
+The issue is not availability, but usability.
 
-- Compare selected with previous revision.
-- Compare selected with working copy.
-- Compare selected with a pinned revision.
+In typical workflows:
 
-Pinned comparison is useful when you want to keep one side fixed and browse multiple candidate revisions against it.
+- diff opens in a separate window or external tool
+- the relation with the revision graph is lost
+- you move back and forth to reconstruct context
 
-## Navigation And Reading
+CVSTreeGraph keeps the comparison directly tied to the graph.
 
-- Jump to first, previous, next, and last change from the header controls.
-- Search inside the diff with the built-in Find action.
-- Switch between side-by-side and unified views depending on what is easier to read.
-- Open the same comparison in an external diff tool if you prefer another viewer.
+---
 
-## Diff Tuning Options
+## Compare From The Graph
 
-The internal viewer exposes several comparison controls so you can adapt the output to the kind of file you are reading:
+Comparisons are always relative to the currently selected node in the graph:
 
-- Myers, Patience, or Histogram diff algorithms.
-- Character, word, or prefix-suffix comparison granularity.
-- Whitespace handling options.
-- Optional DFM normalization preview to reduce noise in Delphi form comparisons.
+- with the previous revision
+- with the working copy
+- with a pinned revision
 
-In preview mode, CVSTreeGraph applies the same DFM normalization approach implemented by the downloadable Delphi plugin [DFMTextStabilizer](https://github.com/csm101/DFMTextStabilizer). The normalization is used only for the comparison view, so you get the cleaner, more stable DFM text layout without rewriting the actual file on disk.
+When the selection changes, the comparison updates accordingly.
 
-## Why This Helps
+The diff remains tied to the graph context at all times.
 
-Old CVS workflows often force you to bounce between logs, exports, and external tools just to understand one change. CVSTreeGraph keeps that loop short by letting you move from graph selection to readable diff immediately, while preserving context about which revisions and branches you are comparing.
+The revisions being compared are highligted inside the graph by a red arc arrow that visually connects them.
+
+---
+
+## Pinned Comparisons
+
+One side of the comparison can be fixed while exploring others.
+
+This is useful when:
+
+- identifying where a regression was introduced
+- comparing multiple revisions against a known baseline
+- reviewing a sequence of related changes
+
+---
+
+## Navigation
+
+- jump to first / next / previous / last change
+- search inside the diff
+- switch between side-by-side and unified views
+
+---
+
+## Diff Options
+
+The viewer supports:
+
+- Myers, Patience, and Histogram algorithms
+- whitespace handling options
+- different comparison granularities for detecting changes within the same line
+- toggable case sensitiveness
+
+Defaults are tuned for readability, but behavior can be adjusted when needed.
+
+---
+
+## Delphi DFM Support
+
+DFM files tend to produce noisy diffs: non ASCII chars are encoded with numeric escape sequences, strings get split arbitrarily every 65 characters
+
+An optional normalization preview:
+
+- converts escape sequences into the actual unicode characters
+- merges lines that have been split
+
+The underlying file is not modified.
+
+Note: If you want Delphi to stop producing these unreadable DFM files and use a more modern layout, have a look at this plugin: [DFMTextStabilizer](https://github.com/csm101/DFMTextStabilizer)
+
+
+
+---
+
+## External Tools
+
+Comparisons can still be opened in external diff tools if required.
+
+---
+
+## Summary
+
+The diff viewer is integrated with the revision graph and preserves context during navigation.
