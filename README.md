@@ -1,15 +1,19 @@
 # CVSTreeGraph
 
-Modern replacement for the obsolete revision graph tools in WinCVS and TortoiseCVS.
+A revision graph tool that actually works on real-world CVS repositories.
 
 <img width="1541" height="1276" alt="image" src="https://github.com/user-attachments/assets/b9b4853a-ac3e-4f7d-9672-da7e0c5f0381" />
 
+If you are still maintaining a CVS codebase, you already know the problem:
+- graphs that become unreadable as soon as branches grow
+- tools that lag, flicker, or become slow enough to be unusable on large histories
+- constant context switching between log, annotate, diff, and external tools
 
-This repository publishes Windows binaries and release assets for CVSTreeGraph. It exists for one reason: to make working on legacy CVS repositories feel faster, cleaner, and far less painful.
+CVSTreeGraph fixes that.
 
 ## Download
 
-Download the latest build from the Releases page.
+You can find here the latest build: [CVSTreeGraph Latest Build Download Page] (https://github.com/csm101/cvs-treegraph/releases/latest)
 
 Each release package contains:
 
@@ -18,42 +22,136 @@ Each release package contains:
 - `Python/CVSTreeGraph.py`
 - `README.TXT`
 
-## Why This Exists
+## What This Tool Solves
 
-The old revision graph tools in WinCVS and TortoiseCVS did their job for years, but they are frozen in another era. CVSTreeGraph is built to be the modern, high-performance alternative for teams that still live on CVS.
+### 1. The Revision Graph Is Finally Usable
 
-## Highlights
+WinCVS and TortoiseCVS graphs become almost unusable on large histories.
 
-- Modern light and dark UI themes.
-- Modern docking user interface with configurable multiple layouts.
-- Integrated [revision graph](docs/revision-graph.md), [annotate viewer](docs/annotate-viewer.md), and [diff viewer](docs/diff-viewer.md).
-- Selection-synchronized graph, annotate, and diff navigation.
-- Very fast rendering, smooth scrolling, and responsive interaction on large histories.
-- Local caching of revisions and annotate results that have already been viewed.
-- Syntax highlighting in both the diff viewer and the annotate viewer.
-- Automatic graph refresh after commit, update, or merge operations, and after working-copy metadata changes that would otherwise force you to close and reopen the graph in older tools.
-- One tool for viewing history, committing changes, and handling merge workflows.
-- [Shortcuts for propagating the same change across multiple branches](docs/propagating-changes-across-branches.md).
-- [Drag-and-drop support for moving multiple branch tags](docs/moving-branch-tags.md).
-- Optional DFM normalization in the diff viewer to make visual comparison easier, using the same approach as [DFMTextStabilizer](https://github.com/csm101/DFMTextStabilizer); that separate Delphi plugin actually changes the DFM text format produced by Delphi itself, while CVSTreeGraph applies it only as a diff preview.
-- [Optional integration with Windows Explorer](docs/windows-explorer-integration.md).
+CVSTreeGraph is built to handle:
+- large numbers of revisions
+- branch-heavy repositories
+- long-lived maintenance branches
+
+You can scroll through the entire history smoothly, without lag or redraw artifacts.
+
+No more “close and reopen the graph” cycles just to see updated state.
+
+---
+
+### 2. Stop Jumping Between Tools
+
+CVSTreeGraph keeps the core workflows in one place:
+
+- [Revision graph](docs/revision-graph.md)
+- [Annotate (blame)](docs/annotate-viewer.md)
+- [Diff viewer](docs/diff-viewer.md)
+
+Selections and action results are synchronized across all views.
+
+You move from a revision to its diff or its blame instantly, without reconstructing context: You click on a node in the graph and diff and annotate  will update for the revision you clicked.
+
+---
+
+### 3. Annotate That You Can Actually Read
+
+Raw `cvs annotate` output is barely usable on real files.
+
+CVSTreeGraph:
+- renders annotate inside a syntax-highlighted editor
+- keeps revision info visible in the gutter
+- lets you jump from a line directly to the corresponding node in the graph
+
+Blame becomes navigable instead of just readable.
+
+---
+
+### 4. Diff Without Friction
+
+Comparing revisions should not require exporting files or opening external tools.
+
+CVSTreeGraph supports:
+- compare with previous revision
+- compare with working copy
+- compare with a pinned revision
+
+Pinned comparisons let you keep one side fixed while browsing candidates.
+
+Advanced diff options are available when needed (algorithm selection, whitespace handling, etc.), but the default behavior is optimized for speed and readability.
+
+#### Note for Delphi programmers:
+  If you are programming for languages that require unicode chars (like Chinese or Japanese), you will appreciate that the diff viewer can "normalize" the dfm text to actual unicode the before comparing the two files. 
+  You might also consider installing in your delphi IDE this free plugin: [DFMTextStabilizer](https://github.com/csm101/DFMTextStabilizer) to solve the problem once for all.
+
+---
+
+### 5. Repeating Merges Without Losing Your Mind
+
+Propagating the same fix across multiple branches is one of the most painful CVS workflows.
+
+CVSTreeGraph lets you:
+- pin a “merge from” revision
+- pin a “merge to” revision
+- reuse that interval across multiple branches
+
+[This feature is described here](docs/propagating-changes-across-branches.md).
+
+No need to manually reconstruct merge pairs every time.
+
+---
+
+### 6. Moving Branch Tags When It Actually Makes Sense
+
+In strict CVS workflow, every branch should receive its own merge.
+
+In real-world maintenance, that often means creating dozens of identical revisions just to propagate the same trivial fix.
+
+[CVSTreeGraph allows you to move branch tags directly on the graph](docs/moving-branch-tags.md).
+
+This is a deliberate shortcut:
+- fewer redundant revisions
+- cleaner history
+- faster maintenance on large sets of active branches
+
+If you prefer canonical workflows, this feature can be disabled.
+
+---
+
+### 7. Built For Real CVS Usage
+
+- Automatic refresh after commit/update/merge
+- Local caching of previously viewed revisions and annotate results
+- Fast navigation even on large graphs
+- Compact and extended graph layouts
+- Collapsible branches
+- Smarter tag rendering to reduce clutter
+
+---
 
 ## Package Notes
 
 - `CVSTreeGraph.exe` is the main application. No installation required
-- `CVSTreeGraphShellExtension.dll` is optional and is used for Explorer integration.
-- `Python/CVSTreeGraph.py` is an optional WinCVS macro to invoke this tool from within WinCVS
-- No BPL files are required for runtime distribution.
-- CVSTreeGraph assumes that `cvs.exe` is installed and available in the system `PATH`.
+- `CVSTreeGraphShellExtension.dll` is optional (Explorer integration)
+- `Python/CVSTreeGraph.py` is an optional WinCVS macro
+- `cvs.exe` must be available in the system `PATH`
+
+---
 
 ## Licensing And Support
 
 CVSTreeGraph is currently distributed as closed-source software.
 
-Binary downloads are freely available. If this tool saves you time on a real legacy CVS codebase, consider supporting continued development with a voluntary donation.
+Free for personal use.
+
+If you are using this tool as part of your daily work, consider supporting its development financially.
+
+If your company depends on CVS and this tool saves time across a team, treating it as “freeware” is the wrong mental model.
+
+---
 
 ## Source Code
 
-This repository is for published binaries and release assets.
+This repository publishes binaries only.
 
 The source code is maintained separately.
+
