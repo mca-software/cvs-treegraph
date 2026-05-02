@@ -61,6 +61,14 @@ Making the interval explicit once reduces that repetition.
 
 ---
 
+## Related Operation: Moving Branch Tags
+
+In some cases, instead of replaying the same change across multiple branches, you may prefer to move branch tags so they all point to a revision that already contains the fix.
+
+See: [Moving Branch Tags](moving-branch-tags.md)
+
+---
+
 ## Summary
 
 The feature does not change how CVS merges work.
