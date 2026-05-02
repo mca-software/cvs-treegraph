@@ -137,15 +137,18 @@ If you prefer canonical workflows, this feature can be disabled.
 
 ---
 
-## Licensing And Support
+## Licensing
 
-CVSTreeGraph is currently distributed as closed-source software.
+CVSTreeGraph is distributed as closed-source software.
 
-Free for personal use.
+**Free for personal use.** Download and use at no cost for personal, non-commercial purposes.
 
-If you are using this tool as part of your daily work, consider supporting its development financially.
+**Commercial license required for professional and team use.**
+A license covers one seat and includes one year of updates.
+After the first year, continued updates require an annual renewal; the application remains fully functional on the last downloaded version regardless.
 
-If your company depends on CVS and this tool saves time across a team, treating it as “freeware” is the wrong mental model.
+For pricing and purchase options, visit the product page:
+👉 **[mca-software.github.io/products/cvs-treegraph](https://mca-software.github.io/products/cvs-treegraph/)**
 
 ---
 
