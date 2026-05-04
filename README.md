@@ -147,7 +147,7 @@ CVSTreeGraph is distributed as closed-source software.
 After the subscription period, continued updates require renewal; the application remains fully functional on the last downloaded version regardless.
 
 For pricing and purchase options, visit the product page:
-👉 **[mca-software.github.io/products/cvs-treegraph](https://mca-software.github.io/products/cvs-treegraph/)**
+👉 **[mcasoftware.dev/products/cvs-treegraph](https://mcasoftware.dev/products/cvs-treegraph/)**
 
 ---
 
