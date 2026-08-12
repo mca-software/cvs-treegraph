@@ -139,14 +139,16 @@ If you prefer canonical workflows, this feature can be disabled.
 
 ## Licensing
 
-CVSTreeGraph is distributed as closed-source software.
+**CVSTreeGraph is freeware.** Free for personal and commercial use, with no time limit.
 
-**30-day free trial.** Download and try all features at no cost for 30 days. No credit card required.
+- No registration, no license key, no activation
+- The application makes no network calls of its own — it only runs `cvs.exe`
+- Distributed as closed-source software: this repository publishes binaries and documentation only
 
-**€79/year subscription** covers one seat and includes one year of updates.
-After the subscription period, continued updates require renewal; the application remains fully functional on the last downloaded version regardless.
+Support is best-effort through [GitHub Issues](https://github.com/mca-software/cvs-treegraph/issues)
+and [Discussions](https://github.com/mca-software/cvs-treegraph/discussions).
 
-For pricing and purchase options, visit the product page:
+Product page:
 👉 **[mcasoftware.dev/products/cvs-treegraph](https://mcasoftware.dev/products/cvs-treegraph/)**
 
 ---
