@@ -52,6 +52,38 @@ This is useful when:
 
 ---
 
+## Annotate In The Diff Gutter
+
+The **Annotate** button on the diff toolbar adds the `cvs annotate` information of the
+two compared revisions to the editor gutters, so you can see at a glance who
+introduced a line — and when — without leaving the diff.
+
+- works in both side-by-side and unified views
+- in unified view each row is attributed to the side it belongs to: removed
+  lines to the older revision, added and unchanged lines to the newer one
+- when comparing against the working copy, only the revision side is annotated —
+  the working copy has no revision, so it gets no column
+- hovering a revision shows its commit details; clicking it jumps to that node in
+  the revision graph
+- the author column can be turned off from the diff options menu
+
+It is enabled by default, and the setting is remembered between sessions.
+
+### Ambiguous annotations on normalized DFM files
+
+When the DFM/FMX normalization preview is active, the text shown in the diff is
+not the text CVS annotated: lines that Delphi had split are merged back together.
+If a merged line comes from several different revisions, no single revision can
+be attributed to it, and the gutter shows `????` on a highlighted background. The
+tooltip lists the revisions involved and suggests turning off
+**Preview DFM/FMX As UTF8AutoConv Normalized** to see the original, untransformed
+text.
+
+Merging lines that all belong to the same revision is not ambiguous and is
+annotated normally.
+
+---
+
 ## Diff Options
 
 The viewer supports:
