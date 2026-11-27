@@ -115,5 +115,5 @@ Pending merges are kept only while CVSTreeGraph is open: it warns you before clo
 - Renamed files: the history stops at the rename.
 - One file at a time: a change that touches several files is ported file by file.
 - No branch filter yet: every branch of the server is a line.
-- The Windows Explorer extension works on CVS files only; open Git files from the application (menu, drag and drop,
-  or command line).
+- Up to version 1.0.0.29 the Windows Explorer extension shows Open in CVSTreeGraph on CVS files only; since 1.0.0.30
+  it does on the files of a Git working copy too ([Windows Explorer integration](windows-explorer-integration.md)).
