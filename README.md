@@ -128,12 +128,23 @@ If you prefer canonical workflows, this feature can be disabled.
 
 ---
 
+### 8. Experimental Git Support
+
+Moving from CVS to Git? CVSTreeGraph also opens files of a Git working copy: the same graph of the file (one node
+per distinct content, the branches of the server as lines, every build tag on the content it was made of), with
+annotate and diff. Branches can be aligned and changes ported by dragging, and the result is pushed to the remote.
+
+Git support is **experimental**: [read what it does and how](docs/git-support.md) before using it on a shared
+repository.
+
+---
+
 ## Package Notes
 
 - `CVSTreeGraph.exe` is the main application. No installation required
 - `CVSTreeGraphShellExtension.dll` is optional (Explorer integration)
 - `Python/CVSTreeGraph.py` is an optional WinCVS macro
-- `cvs.exe` must be available in the system `PATH`
+- `cvs.exe` must be available in the system `PATH`; for Git working copies, `git.exe`
 
 ---
 
@@ -142,7 +153,7 @@ If you prefer canonical workflows, this feature can be disabled.
 **CVSTreeGraph is freeware.** Free for personal and commercial use, with no time limit.
 
 - No registration, no license key, no activation
-- The application makes no network calls of its own — it only runs `cvs.exe`
+- The application makes no network calls of its own — it only runs `cvs.exe`, and `git.exe` for Git working copies
 - Distributed as closed-source software: this repository publishes binaries and documentation only
 
 Support is best-effort through [GitHub Issues](https://github.com/mca-software/cvs-treegraph/issues)
