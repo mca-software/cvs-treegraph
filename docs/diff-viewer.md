@@ -116,7 +116,23 @@ Note: If you want Delphi to stop producing these unreadable DFM files and use a 
 
 ## External Tools
 
-Comparisons can still be opened in external diff tools if required.
+Comparisons can still be opened in an external diff tool, and the conflicts of a merge in a three-way merge tool.
+Both are set in *Tools > Settings > External Programs*, each in a box of its own:
+
+- **Quick settings** offers the free tools most used: WinMerge, P4Merge, KDiff3 and Meld. Choosing one fills in its
+  executable (where it is installed, or where its installer puts it) and its arguments, and shows a link to its
+  download page. Typing or browsing another executable selects *Custom*.
+- **Diff tool arguments**: `$LEFT` (the older side: a revision, the incoming change) and `$RIGHT` (the newer side,
+  often the working file). Empty, they are `"$LEFT" "$RIGHT"`, what was always passed.
+- **Merge tool arguments**: `$BASE`, `$OURS` (the branch, or your working file), `$THEIRS` (the incoming change) and
+  `$MERGED` (the file the result goes to); `$BASE_TITLE`, `$OURS_TITLE` and `$THEIRS_TITLE` are the titles of the
+  three sides, for the tools that show one over each pane (in CVS: the pinned revisions and the branch of the working
+  file).
+- WinMerge as a merge tool needs a recent version, with the *Merge Result* pane enabled in its options
+  (*Compare/Merge* page): the three files stay read-only above, the result is built in the pane below and saved to
+  the working file.
+
+If no merge tool is set when one is needed, CVSTreeGraph lists these tools with their download pages.
 
 ---
 

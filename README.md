@@ -93,6 +93,8 @@ CVSTreeGraph lets you:
 - pin a “merge from” revision
 - pin a “merge to” revision
 - reuse that interval across multiple branches
+- resolve the conflicts a merge leaves in a three-way merge tool, with the base the CVS markers leave out, in an
+  external diff, or with Claude Code
 
 [This feature is described here](docs/propagating-changes-across-branches.md).
 
@@ -133,6 +135,8 @@ If you prefer canonical workflows, this feature can be disabled.
 Moving from CVS to Git? CVSTreeGraph also opens files of a Git working copy: the same graph of the file (one node
 per distinct content, the branches of the server as lines, every build tag on the content it was made of), with
 annotate and diff. Branches can be aligned and changes ported by dragging, and the result is pushed to the remote.
+The menus of a Git file show Git commands only, and copy or find commits by their id; a SourceTree custom action
+opens CVSTreeGraph on the file selected there.
 
 Git support is **experimental**: [read what it does and how](docs/git-support.md) before using it on a shared
 repository.

@@ -17,3 +17,13 @@ That integration is installed simply by enabling the feature from the Settings m
 Reveal in Explorer and opening files by drag and drop are provided by the main application itself and remain available even when that shell hook is not installed.
 
 If the shell extension component is not present, only the Explorer context-menu command is unavailable.
+
+## SourceTree Custom Action
+
+Since version 1.0.0.31, if SourceTree is installed, CVSTreeGraph can add itself to its **Custom Actions**: right-click
+a file in SourceTree, then *Custom Actions > CVSTreeGraph*. The action starts CVSTreeGraph with `--detach`, so
+SourceTree does not wait for it to be closed.
+
+- At its first start CVSTreeGraph offers the action (and the Explorer context menu), once per copy of the program;
+  both can be turned on or off later in *Tools > Settings > Advanced features*.
+- SourceTree reads its custom actions only when it starts: restart it to see the change.

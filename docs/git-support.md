@@ -43,14 +43,33 @@ commits.
 
 ## Revision Details
 
-The detail pane shows the commit and the blob of the revision.
+A node is a **content** of the file, not a commit: the same content can reach the branches through several commits (a
+cherry-pick, a merge, the same fix made twice). Since 1.0.0.36 the detail pane shows the revision number given by the
+graph and the blob of the content, then **one block per commit**, each with its own author, dates and message:
 
-The same content can reach a branch through several commits: a cherry-pick, a merge, the same fix made twice. The
-revision is by **whoever wrote the content first**, and the pane says how it got there:
+- **On &lt;branch&gt;**: the commit that brought the content onto the line of the node (a merge, when it came with one);
+- **First in the repository**: the commit that wrote the content first, when it is another one; *Entered* shows when
+  it entered the repository, if that differs from its author date (a cherry-pick, a rebase);
+- **Same content also made by**: every other commit that produced this very content, in two lines each.
 
-- `bob (applied by alice)` or `bob (merged by alice)` when someone else brought bob's content onto the line;
-- a **First in the repository** block with the commit that brought the content in first, and when;
-- **Same content also made by**: every other commit that produced this very content, with branch, date and author.
+In the graph, the author of a node is `bob (applied by alice)` or `bob (merged by alice)` when someone else brought
+bob's content onto the line.
+
+---
+
+## Menus Of A Git File
+
+Since 1.0.0.36 the menus of a Git file leave out the commands that only make sense in CVS (sticky revisions and
+branches, Reset Sticky Tags, creating tags and branches, editing a commit message, the admin options, merging into
+the local copy). The submenu that holds what is left is named **Git**: moving the selected branch labels (an
+alignment, below) and the merge between the pinned revisions (a port, below).
+
+- **Copy commit id** takes the place of *Copy revision number*, whose number Git would not know. It lists the commits
+  behind the node, with the same roles as the detail pane (*On &lt;branch&gt;*, *First in the repository*,
+  *Also on &lt;branch&gt;*), and copies the whole id of the one you choose.
+- **Locate** (*Tools > Locate Revision/Tag/Branch...*) also takes a **commit id**, whole or abbreviated: it goes to
+  the node with the content the file had in that commit, also for a commit that did not touch the file. When there is
+  none, the status bar says why: no such commit, the file did not exist there, or that content is on no line.
 
 ---
 
@@ -101,8 +120,7 @@ them can be ported to other branches.
 the branch. From the menu of that node:
 
 - **Resolve in the merge tool...** opens your three-way merge tool, set in *Tools > Settings > External Programs*
-  with the placeholders `$BASE`, `$OURS` (the branch), `$THEIRS` (the change) and `$MERGED` (the result); P4Merge
-  works out of the box;
+  (see [External tools](diff-viewer.md#external-tools)); P4Merge works out of the box;
 - **Commit the resolved file...** commits the result, once no conflict markers are left;
 - **Drop the merge** throws it away.
 
